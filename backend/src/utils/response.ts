@@ -1,0 +1,46 @@
+import { Response } from 'express';
+import { ApiResponse, PaginatedResponse } from '../types';
+
+export const sendSuccess = <T>(
+  res: Response,
+  message: string,
+  data?: T,
+  statusCode = 200
+): Response => {
+  const response: ApiResponse<T> = {
+    success: true,
+    message,
+    data,
+  };
+  return res.status(statusCode).json(response);
+};
+
+export const sendError = (
+  res: Response,
+  message: string,
+  statusCode = 500,
+  error?: string
+): Response => {
+  const response: ApiResponse<null> = {
+    success: false,
+    message,
+    error,
+  };
+  return res.status(statusCode).json(response);
+};
+
+export const sendPaginated = <T>(
+  res: Response,
+  message: string,
+  data: T[],
+  pagination: PaginatedResponse<T>['pagination'],
+  statusCode = 200
+): Response => {
+  const response: PaginatedResponse<T> = {
+    success: true,
+    message,
+    data,
+    pagination,
+  };
+  return res.status(statusCode).json(response);
+};
